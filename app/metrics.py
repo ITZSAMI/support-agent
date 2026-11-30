@@ -1,7 +1,7 @@
 """
-Structured logging for every agent interaction, so the project can back up
-claims like "resolved without escalation" or "average latency" with real
-numbers instead of vibes.
+Structured logging for every agent interaction: latency, tools used, and
+whether the turn ended in an escalation. Written as JSON Lines so the logs
+can be analysed later.
 """
 
 import json
@@ -39,9 +39,8 @@ def _write(record: dict):
 
 
 def summarize() -> dict:
-    """Quick aggregate stats over logged interactions — useful for a
-    README screenshot or an interview talking point.
-    """
+        """Aggregate stats over logged interactions: total count, escalation
+    rate, average latency, and how often each tool was called."""
     if not os.path.exists(LOG_PATH):
         return {"total_interactions": 0}
 
