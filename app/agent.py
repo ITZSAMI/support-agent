@@ -3,9 +3,8 @@ The agent orchestration loop: sends the user's message to Claude with the
 tool definitions, executes whichever tools Claude decides to call, feeds
 results back, and repeats until Claude produces a final text answer.
 
-This is the "agentic" layer that turns plain RAG into something that can
-also act (look up an order, file a ticket) — the piece that most student
-RAG projects skip.
+Tool calling lets the agent act (look up an order, file a ticket), not just
+answer from the knowledge base.
 """
 
 import json
